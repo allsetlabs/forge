@@ -2,9 +2,14 @@
 
 A controlled, pannable / zoomable **top-to-bottom tree** renderer. Design-system agnostic:
 you pass the visible nodes and a `renderNode` slot; the component computes a tidy top-down
-layout, draws the connecting edges, and handles pan (drag the background) and zoom (wheel /
-imperative handle). Built for large hierarchies where you show a filtered subset (expand /
-collapse handled by the caller).
+layout, draws the connecting edges, and handles pan (drag the background, or scroll the mouse
+wheel / trackpad on both axes) and zoom (⌘/ctrl + wheel, or the imperative handle). Panning is
+clamped to the content bounds — you can't scroll into blank space beyond the graph. Built for
+large hierarchies where you show a filtered subset (expand / collapse handled by the caller).
+
+Optional extras: disable interactive zoom (`zoomable={false}`), draw sharp orthogonal
+connectors with rounded bends (`edgeStyle="orthogonal"`), and render horizontal generation
+bands with a left rail of generation numbers (`showGenerationBands`).
 
 ## Import
 
@@ -44,10 +49,17 @@ ref.current?.centerOn(nodeId);
 | `hGap` / `vGap`      | `number`                          | 26/62   | Gaps between siblings / rows.                     |
 | `activeEdgeChildIds` | `Set<string>`                     | —       | Edges (by child id) to highlight; others dim.     |
 | `onBackgroundClick`  | `() => void`                      | —       | Fires on a click (not drag) of the background.    |
+| `zoomable`           | `boolean`                         | `true`  | `false` disables interactive zoom (only panning). |
+| `edgeStyle`          | `'curved' \| 'orthogonal'`        | `curved`| `orthogonal` = sharp lines with rounded bends.    |
+| `edgeCornerRadius`   | `number`                          | 14      | Bend radius for orthogonal edges.                 |
+| `showGenerationBands`| `boolean`                         | `false` | Horizontal bands + left rail of generation nums.  |
+| `generationLabel`    | `(depth) => ReactNode`            | `d+1`   | Label for each generation (0-based depth).        |
+| `generationAxisLabel`| `ReactNode`                       | —       | Caption rendered vertically along the rail.       |
 
 ## Imperative handle
 
-`zoomIn` · `zoomOut` · `resetView` · `fit` · `centerOn(id)`.
+`zoomIn` · `zoomOut` · `resetView` · `fit` · `centerOn(id)`. (`zoomIn`/`zoomOut` are no-ops when
+`zoomable` is `false`.)
 
 Edges use `currentColor` (default) and `hsl(var(--primary))` when active, so they inherit
 forge theme tokens. Node visuals are entirely up to `renderNode`.
