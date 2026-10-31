@@ -63,3 +63,9 @@ ref.current?.centerOn(nodeId);
 
 Edges use `currentColor` (default) and `hsl(var(--primary))` when active, so they inherit
 forge theme tokens. Node visuals are entirely up to `renderNode`.
+
+## Standalone layout
+
+Import `computeHierarchyLayout`, `HierarchyLayoutOptions` and `HierarchyLayoutResult` from the same module when another renderer needs identical tree positions. Await the helper for all algorithms because ELK loads asynchronously. `nodeWidth` is required and accepts a number or `(id) => width`; the optional defaults are nodeHeight 54, hGap 24, vGap 24, direction `down` and algorithm `tidy`.
+
+The result contains the same node top-left position map, generation bands and overall extent used by HierarchyGraph. Supported directions are `down` and `right`; algorithms are `tidy`, `elk-left` and `elk`. The helper does not apply the component's optional focused-lineage path. ReactFlow consumers should reuse the shared [flow graph primitives](flow-graph.md).

@@ -95,6 +95,8 @@ Located in `@allsetlabs/forge/components/ui/`
 - **[Dropdown Menu](./src/components/ui/dropdown-menu.md)** - Versatile dropdown menu with items, checkboxes, radio groups, and nested submenus
 - **[File Intellisense Picker](./src/components/ui/file-intellisense-picker.md)** - Virtualized file picker with keyboard navigation, filtering, and autocomplete support
 - **[Flip Clock](./src/components/ui/flip-clock.md)** - Animated flip clock display for countdowns and time
+- **[Hierarchy Graph](./src/components/ui/hierarchy-graph.md)** - Tree rendering and standalone layout computation
+- **[Flow Graph](./src/components/ui/flow-graph.md)** - Shared ReactFlow primitives and stylesheet
 - **[Form](./src/components/ui/form/form.md)** - Complete form management with React Hook Form integration
 - **[Heatmap](./src/components/ui/heatmap.md)** - Data visualization heatmap grid component
 - **[Hover Card](./src/components/ui/hover-card.md)** - Popup card shown on hover for preview content

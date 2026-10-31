@@ -501,6 +501,39 @@ async function runElk(
   };
 }
 
+/** The computed layout: node top-left positions, per-generation bands, and overall extent. */
+export type HierarchyLayoutResult = LayoutResult;
+
+export interface HierarchyLayoutOptions {
+  /** fixed width for every node, or a per-node width function */
+  nodeWidth: number | ((id: string) => number);
+  nodeHeight?: number;
+  hGap?: number;
+  vGap?: number;
+  direction?: HierarchyDirection;
+  algorithm?: HierarchyAlgorithm;
+}
+
+/**
+ * Standalone version of the layout the HierarchyGraph runs internally — exposed so other renderers
+ * (e.g. a ReactFlow-based view) can lay a tree out identically, honouring the same algorithm /
+ * direction / gaps and getting the same `pos` (top-left corners) and `levels` (generation bands).
+ * Async because the 'elk' algorithm loads elkjs on demand; 'tidy' / 'elk-left' resolve synchronously.
+ */
+export async function computeHierarchyLayout(
+  nodes: HierarchyGraphNode[],
+  opts: HierarchyLayoutOptions
+): Promise<HierarchyLayoutResult> {
+  const nodeWidthOf = typeof opts.nodeWidth === 'function' ? opts.nodeWidth : () => opts.nodeWidth as number;
+  const nodeHeight = opts.nodeHeight ?? 54;
+  const hGap = opts.hGap ?? 24;
+  const vGap = opts.vGap ?? 24;
+  const direction = opts.direction ?? 'down';
+  const algorithm = opts.algorithm ?? 'tidy';
+  if (algorithm === 'elk') return runElk(nodes, nodeWidthOf, nodeHeight, hGap, vGap, direction);
+  return computeLayout(nodes, nodeWidthOf, nodeHeight, hGap, vGap, undefined, direction, algorithm === 'elk-left');
+}
+
 export const HierarchyGraph = React.forwardRef<HierarchyGraphHandle, HierarchyGraphProps>(
   function HierarchyGraph(
     {
